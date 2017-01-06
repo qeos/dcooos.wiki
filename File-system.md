@@ -4,7 +4,7 @@ Block link is a number of block from start of disk. Also is number of block for 
 ### HDD image has this dimention:
 
 - Block size then you usin LBA mode is 512 bytes for sector
-- File allocation system use 64 bits registers so data aligned to 8 bytes pointers
+- File allocation system use 32 bits registers so data aligned to 4 bytes pointers
 
 
 ###Structure of AT:
@@ -20,18 +20,18 @@ Block link is a number of block from start of disk. Also is number of block for 
 | Name | Size | Value | Description |
 |:-----|:-----|:------|:------------|
 |sbSIG|word|0xfcb0|Signature of AT|
-|sbTotalBlocks|quad||Total blocks on disk|
-|sbBlockSize|quad|1|Size of block equal as multiple of 512|
-|sbAllocationTableSize|quad||Size of AT|
-|sbAllocationTable|quad||Block link to AT|
-|rootDescr|quad||Block link to root description|
-|rootData|quad||Block link to root data|
-|rootCache|quad||Block link to root cache|
-|secondStageLoader|quad||Block link to kernel data. Use for quick loading kernel from boot stage 1|
-|secondStageLoaderSize|quad||Size of kernel data file|
+|sbTotalBlocks|double||Total blocks on disk|
+|sbBlockSize|double|1|Size of block equal as multiple of 512|
+|sbAllocationTableSize|double||Size of AT|
+|sbAllocationTable|double||Block link to AT|
+|rootDescr|double||Block link to root description|
+|rootData|double||Block link to root data|
+|rootCache|double||Block link to root cache|
+|secondStageLoader|double||Block link to kernel data. Use for quick loading kernel from boot stage 1|
+|secondStageLoaderSize|double||Size of kernel data file|
 
 ### AT table
-Table contrain link to next block of data. If next block equal -1 (or 0xffffffffffffffff for x64) then next
+Table contrain link to next block of data. If next block equal -1 (or 0xffffffff for x64) then next
 Unused block equal 0x88888888
 
 ### File records
